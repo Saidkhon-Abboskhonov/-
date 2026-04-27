@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Две Интерактивные Карточки Героев</title>
+    <!-- Подключение Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Установка шрифта Inter */
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #111827; /* Очень темный фон */
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 2rem;
+        }
+
+        /* Общий контейнер для карточек */
+        .cards-wrapper {
+            display: flex;
+            gap: 2rem;
+            flex-wrap: wrap; /* Для адаптивности на маленьких экранах */
+            justify-content: center;
+        }
+
+        /* Контейнер для 3D-эффекта */
+        .card-container {
+            perspective: 1000px;
+            width: 350px; 
+            height: 500px; 
+            cursor: pointer;
+            margin: 1rem 0; /* Добавим отступы для мобильных */
+        }
+
+        /* Общие стили для карточки */
+        .card {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            transform-style: preserve-3d;
+            transition: transform 0.8s ease-in-out;
+            border-radius: 1rem;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.7);
+        }
+
+        /* Переворот карточки */
+        .card.is-flipped {
+            transform: rotateY(180deg);
+        }
+
+        /* Общие стили для обеих сторон */
+        .card-face {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            border-radius: 1rem;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            padding: 0;
+        }
+
+        /* Стиль для Лицевой стороны (Фронт) */
+        .card-front {
+            justify-content: center;
+            align-items: center;
+            background-color: #374151;
+            border: 4px solid #fcd34d; /* Золотистая рамка */
+        }
+
+        /* Стиль для Обратной стороны (Бэк) */
+        .card-back {
+            transform: rotateY(180deg);
+            background: linear-gradient(135deg, #1f2937 0%, #0f172a 100%);
+            border: 4px solid #fcd34d; /* Золотистая рамка */
+        }
+
+        /* Заголовок на лицевой стороне */
+        .card-front h2 {
+            position: absolute;
+            top: 1rem;
+            left: 50%;
+            transform: translateX(-50%);
+            color: #fcd34d;
+            font-size: 1.5rem;
+            font-weight: bold;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.9);
+            padding: 0.5rem 1rem;
+            border-radius: 0.5rem;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 10;
+        }
+
+        /* Адаптивность для мобильных устройств */
+        @media (max-width: 768px) {
+            .cards-wrapper {
+                flex-direction: column;
+                align-items: center;
+            }
+            .card-container {
+                width: 90vw;
+                height: 130vw;
+                max-height: 550px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <h1 class="text-3xl font-bold text-yellow-300 mb-8 text-center">
+        ⚔️ Коллекционные Карточки Героев: Завоеватели Мавераннахра
+    </h1>
+
+    <div class="cards-wrapper">
+
+        <!-- КАРТОЧКА 1: Шейбани-хан -->
+        <div class="card-container" id="cardContainer1">
+            <div class="card" id="card1">
+                
+                <!-- Лицевая сторона (Фронт) -->
+                <div class="card-face card-front">
+                    <h2 class="text-center">Мухаммад Шейбани-хан</h2>
+                    <img src="https://placehold.co/350x500/800000/F0F0F0?text=ВЛАСТИТЕЛЬ%0AКОЧЕВОЙ%0AСИЛЫ" 
+                         alt="Placeholder for Shaybani Khan image"
+                         class="w-full h-full object-cover rounded-xl opacity-90">
+                </div>
+
+                <!-- Обратная сторона (Бэк) -->
+                <div class="card-face card-back">
+                    <div class="space-y-3 p-4 text-sm text-gray-200 h-full overflow-y-auto">
+                        <h3 class="text-xl font-extrabold text-red-400 border-b border-red-800 pb-1">🎴 КАРТОЧКА 1: Властитель Кочевой Силы</h3>
+                        
+                        <!-- Основная информация -->
+                        <p class="font-semibold text-white">Имя: Мухаммад Шейбани-хан (1451 – 1510)</p>
+                        
+                        <!-- Краткая Биография -->
+                        <div class="bg-gray-800/50 p-2 rounded-lg">
+                            <h4 class="font-bold text-yellow-500">📜 Краткая Биография</h4>
+                            <p class="text-xs leading-tight">Великий полководец и внук Абулхаир-хана, Шейбани-хан стремился восстановить могущество кочевых узбеков. Был талантливым поэтом и знатоком ислама, что использовал для укрепления своей власти. Его появление в Мавераннахре ознаменовало конец правления Тимуридов. Он был беспощадным и решительным лидером, чья жизнь оборвалась в битве с персидским шахом Исмаилом I.</p>
+                        </div>
+
+                        <!-- Победы и Достижения -->
+                        <h4 class="font-bold text-yellow-500">🏆 Победы и Достижения</h4>
+                        <ul class="list-disc list-inside text-xs space-y-0.5 ml-2">
+                            <li>1500 г.: Окончательное завоевание Самарканда, столицы Тимуридов.</li>
+                            <li>1501-1507 гг.: Завоевание Бухары, Ферганы, Хорезма и Ташкента.</li>
+                            <li>Основание: Основатель узбекского государства Шейбанидов.</li>
+                            <li>Культура: Сам писал стихи под псевдонимом "Шибани".</li>
+                        </ul>
+
+                        <!-- Суперспособности -->
+                        <h4 class="font-bold text-yellow-500">✨ Суперспособности</h4>
+                        
+                        <!-- Способность 1 -->
+                        <div class="border border-gray-700 p-2 rounded-lg bg-gray-900/70">
+                            <p class="font-semibold text-red-400">"Тактика Кочевников: Волчья Стая" (Атака)</p>
+                            <p class="text-xs italic text-gray-300">Эффект: Наносит урон по площади. Атака конной армии с флангов, которая снижает Защиту и Скорость.</p>
+                            <p class="text-right text-xs mt-1 text-gray-500">Цитата: «Моя конница быстра, как ветер в степи!»</p>
+                        </div>
+                        
+                        <!-- Способность 2 -->
+                        <div class="border border-gray-700 p-2 rounded-lg bg-gray-900/70">
+                            <p class="font-semibold text-blue-400">"Разрушение Стихами: Диван Хана" (Поддержка)</p>
+                            <p class="text-xs italic text-gray-300">Эффект: Активирует эффект "Вдохновение". Повышает Боевой Дух союзников и снижает Волю врагов.</p>
+                            <p class="text-right text-xs mt-1 text-gray-500">Цитата: «Я — Шибани, и моя рифма остра, как сабля.»</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- КАРТОЧКА 2: Бабур -->
+        <div class="card-container" id="cardContainer2">
+            <div class="card" id="card2">
+                
+                <!-- Лицевая сторона (Фронт) -->
+                <div class="card-face card-front">
+                    <h2 class="text-center">Захир-ад-дин Мухаммад Бабур</h2>
+                    <img src="https://placehold.co/350x500/047857/F0F0F0?text=ИМПЕРАТОР%0AПОЭТ" 
+                         alt="Placeholder for Babur image"
+                         class="w-full h-full object-cover rounded-xl opacity-90">
+                </div>
+
+                <!-- Обратная сторона (Бэк) -->
+                <div class="card-face card-back">
+                    <div class="space-y-3 p-4 text-sm text-gray-200 h-full overflow-y-auto">
+                        <h3 class="text-xl font-extrabold text-green-400 border-b border-green-800 pb-1">🎴 КАРТОЧКА 2: Император-Поэт</h3>
+                        
+                        <!-- Основная информация -->
+                        <p class="font-semibold text-white">Имя: Захир-ад-дин Мухаммад Бабур (1483 – 1530)</p>
+                        
+                        <!-- Краткая Биография -->
+                        <div class="bg-gray-800/50 p-2 rounded-lg">
+                            <h4 class="font-bold text-yellow-500">📜 Краткая Биография</h4>
+                            <p class="text-xs leading-tight">Потомок Тимура и Чингисхана, Бабур с юности боролся за свой родовой удел — Фергану, но был вытеснен Шейбани-ханом. После многих лет скитаний и неудач он не сдался. Он не только стал великим полководцем, но и основал огромную Империю Великих Моголов в Индии. Бабур также известен как выдающийся писатель и поэт, автор автобиографического произведения "Бабур-наме".</p>
+                        </div>
+
+                        <!-- Победы и Достижения -->
+                        <h4 class="font-bold text-yellow-500">🏆 Победы и Достижения</h4>
+                        <ul class="list-disc list-inside text-xs space-y-0.5 ml-2">
+                            <li>1504 г.: Захват Кабула и создание опорной базы в Афганистане.</li>
+                            <li>1526 г.: Победа при Панипате, положившая начало Империи Великих Моголов в Индии.</li>
+                            <li>1527 г.: Победа в битве при Кхануа.</li>
+                            <li>Литература: Создание "Бабур-наме" — шедевра средневековой автобиографии.</li>
+                        </ul>
+
+                        <!-- Суперспособности -->
+                        <h4 class="font-bold text-yellow-500">✨ Суперспособности</h4>
+                        
+                        <!-- Способность 1 -->
+                        <div class="border border-gray-700 p-2 rounded-lg bg-gray-900/70">
+                            <p class="font-semibold text-red-400">"Тимуридское Орудие: Артиллерийский Шок" (Атака)</p>
+                            <p class="text-xs italic text-gray-300">Эффект: Использование огнестрельного оружия и пушек. Наносит огромный пробивной урон и вызывает Панику.</p>
+                            <p class="text-right text-xs mt-1 text-gray-500">Цитата: «Я принес порох и новый порядок!»</p>
+                        </div>
+                        
+                        <!-- Способность 2 -->
+                        <div class="border border-gray-700 p-2 rounded-lg bg-gray-900/70">
+                            <p class="font-semibold text-blue-400">"Наследие Книги: Бабур-наме" (Поддержка/Защита)</p>
+                            <p class="text-xs italic text-gray-300">Эффект: Призывает знание и мудрость. Повышает Боевой Дух союзников, их стойкость и защиту.</p>
+                            <p class="text-right text-xs mt-1 text-gray-500">Цитата: «Моя жизнь — это не только сабля, но и перо!»</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        // Функция для переворота карточки
+        function flipCard(cardId) {
+            document.getElementById(cardId).classList.toggle('is-flipped');
+        }
+
+        // Привязка событий
+        document.getElementById('cardContainer1').addEventListener('click', function() {
+            flipCard('card1');
+        });
+        document.getElementById('cardContainer2').addEventListener('click', function() {
+            flipCard('card2');
+        });
+    </script>
+
+</body>
+</html>
